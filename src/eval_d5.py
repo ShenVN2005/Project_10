@@ -446,8 +446,11 @@ def main() -> None:
 
     with open(args.meta_json, "r", encoding="utf-8") as f:
         meta = json.load(f)
-    test_bpt = float(meta.get("test_bytes_per_token", meta.get("bytes_per_token")))
-
+test_bpt = float(
+    meta.get("test_bytes_per_token")
+    or meta.get("bytes_per_token")
+    or meta["dedup"]["test"]["bytes_per_token"]
+)
     mem_windows = None
     mem_sampling_meta = None
     if args.mem_source_bin:

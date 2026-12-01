@@ -6,3 +6,6 @@ __pycache__/
 .ipynb_checkpoints/ 
 log.txt
 /log
+project-10-data/
+project-10-runs/
+Latex.txt
