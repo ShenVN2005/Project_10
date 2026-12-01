@@ -1,0 +1,45 @@
+{
+  "mem_probe_meta": {
+    "mode": "duplicated_windows",
+    "n_unique_dups_found": 238,
+    "n_sampled": 238,
+    "mean_dup_count": 2.680672268907563,
+    "max_dup_count": 12
+  },
+  "models": {
+    "dedup": {
+      "label": "dedup",
+      "checkpoint": "/content/drive/MyDrive/project-10/project-10-runs/12m_dedup/best.pt",
+      "step": 1526,
+      "tokens_seen": 100007936,
+      "n_params": {
+        "total": 12374080,
+        "embedding": 5120000,
+        "non_embedding": 7254080
+      },
+      "test_bpb": {
+        "test_loss_nats": 3.2738086735463208,
+        "test_bpb": 1.1030210688211914,
+        "test_ppl": 26.411741723966873,
+        "test_tokens_evaluated": 9117696,
+        "bytes_per_token_used": 4.281974
+      },
+      "vietnamese_cloze": {
+        "n_examples": 60,
+        "cloze_acc_raw": 0.4,
+        "cloze_acc_tok_norm": 0.31666666666666665,
+        "cloze_acc_byte_norm": 0.2833333333333333
+      },
+      "memorization": {
+        "n_prompts": 238,
+        "prefix_len": 50,
+        "cont_len": 50,
+        "verbatim_exact_50_rate": 0.0,
+        "lcp_ge_30_rate": 0.0,
+        "lcp_ge_20_rate": 0.01680672268907563,
+        "mean_longest_common_prefix": 2.936974789915966,
+        "continuation_token_acc": 0.1046218487394958
+      }
+    }
+  }
+}

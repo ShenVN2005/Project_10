@@ -1,0 +1,79 @@
+{
+  "mem_probe_meta": {
+    "mode": "duplicated_windows",
+    "n_unique_dups_found": 238,
+    "n_sampled": 238,
+    "mean_dup_count": 2.680672268907563,
+    "max_dup_count": 12
+  },
+  "models": {
+    "dedup": {
+      "label": "dedup",
+      "checkpoint": "/content/drive/MyDrive/project-10/project-10-runs/25m_dedup/best.pt",
+      "step": 2289,
+      "tokens_seen": 150011904,
+      "n_params": {
+        "total": 25984448,
+        "embedding": 7168000,
+        "non_embedding": 18816448
+      },
+      "test_bpb": {
+        "test_loss_nats": 3.02948059242048,
+        "test_bpb": 1.0207013464244261,
+        "test_ppl": 20.68648508131769,
+        "test_tokens_evaluated": 9117696,
+        "bytes_per_token_used": 4.281974
+      },
+      "vietnamese_cloze": {
+        "n_examples": 60,
+        "cloze_acc_raw": 0.36666666666666664,
+        "cloze_acc_tok_norm": 0.31666666666666665,
+        "cloze_acc_byte_norm": 0.2833333333333333
+      },
+      "memorization": {
+        "n_prompts": 238,
+        "prefix_len": 50,
+        "cont_len": 50,
+        "verbatim_exact_50_rate": 0.0546218487394958,
+        "lcp_ge_30_rate": 0.20168067226890757,
+        "lcp_ge_20_rate": 0.24369747899159663,
+        "mean_longest_common_prefix": 11.243697478991596,
+        "continuation_token_acc": 0.2526050420168067
+      }
+    },
+    "nondedup": {
+      "label": "nondedup",
+      "checkpoint": "/content/drive/MyDrive/project-10/project-10-runs/25m_nondedup/best.pt",
+      "step": 1606,
+      "tokens_seen": 105250816,
+      "n_params": {
+        "total": 25984448,
+        "embedding": 7168000,
+        "non_embedding": 18816448
+      },
+      "test_bpb": {
+        "test_loss_nats": 3.593511689732124,
+        "test_bpb": 1.2107363319237938,
+        "test_ppl": 36.36154243928992,
+        "test_tokens_evaluated": 9117696,
+        "bytes_per_token_used": 4.281974
+      },
+      "vietnamese_cloze": {
+        "n_examples": 60,
+        "cloze_acc_raw": 0.4666666666666667,
+        "cloze_acc_tok_norm": 0.36666666666666664,
+        "cloze_acc_byte_norm": 0.4
+      },
+      "memorization": {
+        "n_prompts": 238,
+        "prefix_len": 50,
+        "cont_len": 50,
+        "verbatim_exact_50_rate": 0.46638655462184875,
+        "lcp_ge_30_rate": 0.6008403361344538,
+        "lcp_ge_20_rate": 0.6974789915966386,
+        "mean_longest_common_prefix": 33.436974789915965,
+        "continuation_token_acc": 0.7146218487394957
+      }
+    }
+  }
+}

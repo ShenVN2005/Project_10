@@ -1,0 +1,59 @@
+{
+  "tokenizer": "artifacts/tokenizers/sp_unigram_16k.model",
+  "vocab_size": 16000,
+  "dtype": "uint16",
+  "bos_id": 1,
+  "eos_id": 2,
+  "pad_id": 3,
+  "split_strategy": "stratified_hash",
+  "seed": 42,
+  "val_ratio": 0.02,
+  "test_ratio": 0.02,
+  "dedup": {
+    "train": {
+      "bin_file": "dedup_train.bin",
+      "docs": 595653,
+      "tokens": 425958954,
+      "utf8_bytes": 1813966942,
+      "source_docs": {
+        "wikimedia/wikipedia:20231101.vi": 490309,
+        "HuggingFaceFW/fineweb-2:vie_Latn": 105344
+      },
+      "bytes_per_token": 4.258549
+    },
+    "val": {
+      "bin_file": "dedup_val.bin",
+      "docs": 12326,
+      "tokens": 8958623,
+      "utf8_bytes": 38279730,
+      "source_docs": {
+        "wikimedia/wikipedia:20231101.vi": 10071,
+        "HuggingFaceFW/fineweb-2:vie_Latn": 2255
+      },
+      "bytes_per_token": 4.272948
+    },
+    "test": {
+      "bin_file": "dedup_test.bin",
+      "docs": 12520,
+      "tokens": 9140166,
+      "utf8_bytes": 39137956,
+      "source_docs": {
+        "wikimedia/wikipedia:20231101.vi": 10295,
+        "HuggingFaceFW/fineweb-2:vie_Latn": 2225
+      },
+      "bytes_per_token": 4.281974
+    }
+  },
+  "nondedup_d5": {
+    "bin_file": "nondedup_train.bin",
+    "docs_kept": 49943,
+    "docs_decontaminated_dropped": 700,
+    "tokens": 22249644,
+    "utf8_bytes": 93809919,
+    "source_docs": {
+      "wikimedia/wikipedia:20231101.vi": 49759,
+      "HuggingFaceFW/fineweb-2:vie_Latn": 184
+    },
+    "bytes_per_token": 4.216244
+  }
+}
