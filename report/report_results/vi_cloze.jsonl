@@ -1,0 +1,60 @@
+{"id": "1", "context": "Thủ đô của nước Cộng hòa Xã hội Chủ nghĩa Việt Nam là", "choices": [" Hà Nội", " Thành phố Hồ Chí Minh", " Đà Nẵng", " Hải Phòng"], "answer": 0}
+{"id": "2", "context": "Sông Hồng chảy qua thành phố nào sau đây?", "choices": [" Hà Nội", " Huế", " Cần Thơ", " Nha Trang"], "answer": 0}
+{"id": "3", "context": "Đỉnh núi cao nhất Việt Nam và cả bán đảo Đông Dương là", "choices": [" Phan Xi Păng", " Bà Đen", " Bạch Mã", " Lang Biang"], "answer": 0}
+{"id": "4", "context": "Thành phố Huế nằm bên bờ con sông nổi tiếng nào?", "choices": [" Sông Hương", " Sông Hàn", " Sông Tiền", " Sông Đuống"], "answer": 0}
+{"id": "5", "context": "Vịnh Hạ Long thuộc địa phận tỉnh nào của Việt Nam?", "choices": [" Quảng Ninh", " Thanh Hóa", " Nghệ An", " Khánh Hòa"], "answer": 0}
+{"id": "6", "context": "Đồng bằng sông Cửu Long còn được gọi là khu vực", "choices": [" Tây Nam Bộ", " Tây Bắc Bộ", " Đông Bắc Bộ", " Bắc Trung Bộ"], "answer": 0}
+{"id": "7", "context": "Đảo lớn nhất của Việt Nam hiện nay là", "choices": [" Phú Quốc", " Cát Bà", " Lý Sơn", " Côn Đảo"], "answer": 0}
+{"id": "8", "context": "Thành phố Đà Nẵng thuộc vùng duyên hải", "choices": [" Nam Trung Bộ", " Bắc Bộ", " Tây Nguyên", " Đông Nam Bộ"], "answer": 0}
+{"id": "9", "context": "Sông Mê Kông khi chảy vào lãnh thổ Việt Nam chia thành hai nhánh chính là sông Tiền và", "choices": [" sông Hậu", " sông Đà", " sông Lô", " sông Mã"], "answer": 0}
+{"id": "10", "context": "Quần đảo Trường Sa thuộc quyền quản lý hành chính của tỉnh", "choices": [" Khánh Hòa", " Quảng Ngãi", " Kiên Giang", " Cà Mau"], "answer": 0}
+{"id": "11", "context": "Chiến thắng Điện Biên Phủ diễn ra vào năm", "choices": [" 1954", " 1945", " 1968", " 1975"], "answer": 0}
+{"id": "12", "context": "Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình vào ngày", "choices": [" 2 tháng 9 năm 1945", " 19 tháng 5 năm 1945", " 30 tháng 4 năm 1975", " 7 tháng 5 năm 1954"], "answer": 0}
+{"id": "13", "context": "Vị vua nào đã dời đô từ Hoa Lư về thành Đại La và đổi tên thành Thăng Long năm 1010?", "choices": [" Lý Thái Tổ", " Trần Nhân Tông", " Lê Lợi", " Đinh Tiên Hoàng"], "answer": 0}
+{"id": "14", "context": "Chiến thắng Bạch Đằng năm 938 đánh bại quân Nam Hán do ai lãnh đạo?", "choices": [" Ngô Quyền", " Trần Hưng Đạo", " Lý Thường Kiệt", " Quang Trung"], "answer": 0}
+{"id": "15", "context": "Quốc hiệu đầu tiên của nước ta thời các vua Hùng dựng nước là", "choices": [" Văn Lang", " Âu Lạc", " Đại Việt", " Đại Cồ Việt"], "answer": 0}
+{"id": "16", "context": "Khởi nghĩa Lam Sơn chống quân Minh thắng lợi gắn liền với tên tuổi của", "choices": [" Lê Lợi", " Nguyễn Huệ", " Hai Bà Trưng", " Bà Triệu"], "answer": 0}
+{"id": "17", "context": "Ba lần kháng chiến chống quân Nguyên Mông thắng lợi diễn ra dưới triều đại nhà", "choices": [" Trần", " Lý", " Nguyễn", " Tiền Lê"], "answer": 0}
+{"id": "18", "context": "Chiến dịch Hồ Chí Minh lịch sử kết thúc thắng lợi vào ngày", "choices": [" 30 tháng 4 năm 1975", " 2 tháng 9 năm 1945", " 19 tháng 8 năm 1945", " 27 tháng 1 năm 1973"], "answer": 0}
+{"id": "19", "context": "Văn Miếu - Quốc Tử Giám được xây dựng dưới triều đại nhà", "choices": [" Lý", " Nguyễn", " Hồ", " Mạc"], "answer": 0}
+{"id": "20", "context": "Cuộc khởi nghĩa của Hai Bà Trưng nổ ra vào năm", "choices": [" 40", " 248", " 542", " 938"], "answer": 0}
+{"id": "21", "context": "Tác phẩm Truyện Kiều là kiệt tác văn học của đại thi hào", "choices": [" Nguyễn Du", " Nguyễn Trãi", " Hồ Xuân Hương", " Nguyễn Đình Chiểu"], "answer": 0}
+{"id": "22", "context": "Tác phẩm Bình Ngô đại cáo do ai soạn thảo vào năm 1428?", "choices": [" Nguyễn Trãi", " Lý Thường Kiệt", " Trần Quốc Tuấn", " Chu Văn An"], "answer": 0}
+{"id": "23", "context": "Tập thơ Nhật ký trong tù được sáng tác bởi", "choices": [" Hồ Chí Minh", " Tố Hữu", " Xuân Diệu", " Huy Cận"], "answer": 0}
+{"id": "24", "context": "Tác phẩm Số đỏ là tiểu thuyết trào phúng nổi tiếng của nhà văn", "choices": [" Vũ Trọng Phụng", " Nam Cao", " Ngô Tất Tố", " Nguyễn Công Hoan"], "answer": 0}
+{"id": "25", "context": "Truyện ngắn Chí Phèo và Lão Hạc là sáng tác tiêu biểu của nhà văn", "choices": [" Nam Cao", " Thạch Lam", " Tô Hoài", " Kim Lân"], "answer": 0}
+{"id": "26", "context": "Tác phẩm Dế Mèn phiêu lưu ký được viết bởi nhà văn", "choices": [" Tô Hoài", " Vũ Trọng Phụng", " Nguyễn Nhật Ánh", " Đoàn Giỏi"], "answer": 0}
+{"id": "27", "context": "Bài thơ Sóng nổi tiếng là sáng tác của nữ thi sĩ", "choices": [" Xuân Quỳnh", " Hồ Xuân Hương", " Bà Huyện Thanh Quan", " Anh Thơ"], "answer": 0}
+{"id": "28", "context": "Nhân vật chị Dậu xuất hiện trong tác phẩm Tắt đèn của nhà văn", "choices": [" Ngô Tất Tố", " Nam Cao", " Vũ Trọng Phụng", " Nguyên Hồng"], "answer": 0}
+{"id": "29", "context": "Quốc hoa truyền thống tượng trưng cho sự thanh cao của Việt Nam là hoa", "choices": [" sen", " đào", " mai", " cúc"], "answer": 0}
+{"id": "30", "context": "Nhã nhạc cung đình Huế là di sản văn hóa phi vật thể gắn liền với triều đại nhà", "choices": [" Nguyễn", " Lý", " Trần", " Đinh"], "answer": 0}
+{"id": "31", "context": "Công thức hóa học của nước tinh khiết là", "choices": [" H2O", " CO2", " NaCl", " O2"], "answer": 0}
+{"id": "32", "context": "Hành tinh nằm gần Mặt Trời nhất trong Hệ Mặt Trời là", "choices": [" Sao Thủy", " Sao Kim", " Trái Đất", " Sao Hỏa"], "answer": 0}
+{"id": "33", "context": "Nguyên tố hóa học chiếm tỷ lệ lớn nhất trong bầu khí quyển Trái Đất là", "choices": [" Nitơ", " Oxy", " Hydro", " Heli"], "answer": 0}
+{"id": "34", "context": "Đơn vị đo cường độ dòng điện trong hệ đo lường quốc tế SI là", "choices": [" Ampe", " Vôn", " Ôm", " Oát"], "answer": 0}
+{"id": "35", "context": "Quá trình thực vật sử dụng ánh sáng mặt trời để tổng hợp chất hữu cơ từ khí cacbonic và nước gọi là", "choices": [" quang hợp", " hô hấp", " lên men", " bay hơi"], "answer": 0}
+{"id": "36", "context": "Tốc độ ánh sáng trong chân không xấp xỉ bằng", "choices": [" 300.000 km/s", " 3.000 km/s", " 30.000 km/s", " 340 m/s"], "answer": 0}
+{"id": "37", "context": "Cơ quan đảm nhận chức năng bơm máu đi nuôi toàn bộ cơ thể người là", "choices": [" tim", " phổi", " gan", " thận"], "answer": 0}
+{"id": "38", "context": "Trong bảng tuần hoàn, ký hiệu hóa học của nguyên tố Sắt là", "choices": [" Fe", " Cu", " Ag", " Au"], "answer": 0}
+{"id": "39", "context": "Một năm nhuận theo dương lịch có tổng cộng bao nhiêu ngày?", "choices": [" 366 ngày", " 365 ngày", " 364 ngày", " 360 ngày"], "answer": 0}
+{"id": "40", "context": "Nhiệt độ sôi của nước tinh khiết ở áp suất tiêu chuẩn 1 atm là", "choices": [" 100 độ C", " 0 độ C", " 50 độ C", " 212 độ C"], "answer": 0}
+{"id": "41", "context": "Trong câu Trời hôm nay rất đẹp, từ đẹp thuộc từ loại", "choices": [" tính từ", " động từ", " danh từ", " đại từ"], "answer": 0}
+{"id": "42", "context": "Thành ngữ Uống nước nhớ nguồn khuyên con người sống phải có lòng", "choices": [" biết ơn", " kiên nhẫn", " khiêm tốn", " dũng cảm"], "answer": 0}
+{"id": "43", "context": "Từ nào sau đây viết đúng chính tả tiếng Việt?", "choices": [" xuất sắc", " suất sắc", " xuất xắc", " suất xắc"], "answer": 0}
+{"id": "44", "context": "Từ nào sau đây viết đúng chính tả tiếng Việt?", "choices": [" sử dụng", " xử dụng", " sử rụng", " xử rụng"], "answer": 0}
+{"id": "45", "context": "Từ đồng nghĩa với từ siêng năng là", "choices": [" chăm chỉ", " lười biếng", " cẩu thả", " nhút nhát"], "answer": 0}
+{"id": "46", "context": "Từ trái nghĩa với từ thật thà là", "choices": [" gian dối", " trung thực", " ngay thẳng", " chân thành"], "answer": 0}
+{"id": "47", "context": "Thành ngữ Đi một ngày đàng, học một sàng kết thúc bằng từ", "choices": [" khôn", " chữ", " tiền", " vàng"], "answer": 0}
+{"id": "48", "context": "Trong tiếng Việt, mỗi âm tiết có tối đa bao nhiêu thanh điệu?", "choices": [" 6 thanh", " 4 thanh", " 5 thanh", " 8 thanh"], "answer": 0}
+{"id": "49", "context": "Từ nào sau đây là từ láy?", "choices": [" lung linh", " nhà cửa", " sách vở", " bàn ghế"], "answer": 0}
+{"id": "50", "context": "Thành ngữ Ăn quả nhớ kẻ trồng kết thúc bằng từ", "choices": [" cây", " hoa", " lá", " đất"], "answer": 0}
+{"id": "51", "context": "Trong khoa học máy tính, đơn vị thông tin cơ bản nhỏ nhất nhận giá trị 0 hoặc 1 là", "choices": [" bit", " byte", " pixel", " hertz"], "answer": 0}
+{"id": "52", "context": "Một byte tiêu chuẩn bao gồm bao nhiêu bit?", "choices": [" 8 bit", " 4 bit", " 16 bit", " 32 bit"], "answer": 0}
+{"id": "53", "context": "Trong học sâu, thuật toán lan truyền ngược dùng để tính đạo hàm riêng của hàm mất mát theo", "choices": [" các tham số", " dữ liệu thô", " kích thước lô", " tốc độ xung nhịp"], "answer": 0}
+{"id": "54", "context": "Kiến trúc Transformer được giới thiệu lần đầu trong bài báo nổi tiếng năm", "choices": [" 2017", " 2012", " 2020", " 2014"], "answer": 0}
+{"id": "55", "context": "Cơ chế tự chú ý nhân quả ngăn chặn token ở vị trí hiện tại nhìn thấy các token ở", "choices": [" tương lai", " quá khứ", " đầu câu", " cùng vị trí"], "answer": 0}
+{"id": "56", "context": "Trong xác suất thống kê, phương sai của một hằng số luôn bằng", "choices": [" 0", " 1", " vô cùng", " âm một"], "answer": 0}
+{"id": "57", "context": "Tổng ba góc trong của một tam giác phẳng theo hình học Euclid luôn bằng", "choices": [" 180 độ", " 90 độ", " 360 độ", " 270 độ"], "answer": 0}
+{"id": "58", "context": "Số nguyên tố chẵn duy nhất trong tập hợp số tự nhiên là số", "choices": [" 2", " 4", " 6", " 0"], "answer": 0}
+{"id": "59", "context": "Châu lục có diện tích và dân số lớn nhất trên Trái Đất là", "choices": [" Châu Á", " Châu Âu", " Châu Phi", " Châu Mỹ"], "answer": 0}
+{"id": "60", "context": "Đại dương có diện tích lớn nhất trên Trái Đất là", "choices": [" Thái Bình Dương", " Đại Tây Dương", " Ấn Độ Dương", " Bắc Băng Dương"], "answer": 0}

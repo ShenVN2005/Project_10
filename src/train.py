@@ -26,7 +26,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from model import CausalLM, ModelConfig, get_model_config
+from model import MODEL_CONFIGS, CausalLM, ModelConfig, get_model_config
 
 
 def set_seed(seed: int) -> None:
@@ -241,7 +241,7 @@ def append_log_row(row: Dict, csv_path: Path, jsonl_path: Path) -> None:
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Train CausalLM from scratch on uint16 memmap .bin data")
-    p.add_argument("--model_size", type=str, required=True, choices=["5m", "12m", "25m", "50m"])
+    p.add_argument("--model_size", type=str, required=True, choices=list(MODEL_CONFIGS.keys()))
     p.add_argument("--train_bin", type=str, required=True)
     p.add_argument("--val_bin", type=str, required=True)
     p.add_argument("--meta_json", type=str, required=True)

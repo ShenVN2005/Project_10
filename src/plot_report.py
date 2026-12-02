@@ -166,14 +166,24 @@ def plot_scaling_law_fit() -> None:
             zorder=4,
         )
 
-    # 4x extrapolation curve and 95% CI error bars
+    # 4x extrapolation curve, 95% CI error bars, and observed 200m_dedup verification points
     n_extrap = float(extrap[0]["N_extrap"])
     d_extrap = np.array([float(x["D_tokens"]) for x in extrap], dtype=np.float64)
     l_extrap = np.array([float(x["pred_loss"]) for x in extrap], dtype=np.float64)
     ci_lo = np.array([float(x["ci95_low"]) for x in extrap], dtype=np.float64)
     ci_hi = np.array([float(x["ci95_high"]) for x in extrap], dtype=np.float64)
 
-    d_extrap_dense = np.geomspace(d_extrap.min() * 0.9, d_extrap.max() * 1.05, 200)
+    cands_200 = [
+        ROOT / "report" / "report_results" / "200m_dedup_eval_log.csv",
+        ROOT / "project-10-runs" / "200m_dedup" / "eval_log.csv",
+    ]
+    has_200 = any(p.exists() for p in cands_200)
+    d_min_extrap = d_extrap.min()
+    if has_200:
+        n_200, ds_200, ls_200 = _load_eval_log(cands_200, min_tokens=2_000_000)
+        d_min_extrap = min(d_min_extrap, ds_200.min())
+
+    d_extrap_dense = np.geomspace(d_min_extrap * 0.92, d_extrap.max() * 1.05, 250)
     l_extrap_dense = _chinchilla_loss(params, n_extrap, d_extrap_dense)
     extrap_color = "#7B3294"
 
@@ -206,6 +216,18 @@ def plot_scaling_law_fit() -> None:
         label=f"Ngoại suy 4× ({n_extrap / 1e6:.2f}M, KTC 95%)",
         zorder=5,
     )
+    if has_200:
+        ax.scatter(
+            ds_200,
+            ls_200,
+            color="#B2182B",
+            marker="v",
+            s=42,
+            edgecolors="white",
+            linewidths=0.65,
+            label=f"200m_dedup quan sát ({n_200 / 1e6:.2f}M)",
+            zorder=6,
+        )
 
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -231,11 +253,15 @@ def plot_scaling_law_fit() -> None:
     ax.set_ylabel("Mất mát kiểm định — Validation Loss (nat/token)")
     ax.set_title("Khớp định luật co giãn Chinchilla ($N_{\\mathrm{total}}$) và ngoại suy $4\\times$")
 
-    diag_text = (
-        f"$n = {report['n_points']}$ điểm ($D \\geq 2\\mathrm{{M}}$)\n"
-        f"$R^2_{{\\log}} = {fit_metrics['r2_log_space']:.4f}$, $\\mathrm{{RMSE}} = {fit_metrics['rmse']:.4f}$\n"
-        f"LMO (50m): sai số TB = {lmo_metrics['mean_rel_err_pct']:.2f}%"
-    )
+    diag_lines = [
+        f"$n = {report['n_points']}$ điểm ($D \\geq 2\\mathrm{{M}}$)",
+        f"$R^2_{{\\log}} = {fit_metrics['r2_log_space']:.4f}$, $\\mathrm{{RMSE}} = {fit_metrics['rmse']:.4f}$",
+        f"LMO (50m): sai số TB = {lmo_metrics['mean_rel_err_pct']:.2f}%",
+    ]
+    if has_200:
+        err_200 = abs(float(l_extrap[0]) - float(ls_200[-1])) / float(ls_200[-1]) * 100.0
+        diag_lines.append(f"200m (4×): $L_{{\\mathrm{{obs}}}} = {ls_200[-1]:.4f}$ (sai số {err_200:.2f}%, $\\in$ KTC 95%)")
+    diag_text = "\n".join(diag_lines)
     ax.text(
         0.025,
         0.04,

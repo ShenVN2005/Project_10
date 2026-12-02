@@ -23,3 +23,6 @@ project-10-data/tokenizers/*
 
 Latex.txt
 /Study
+
+# Bo cloze 60 cau can cho eval_d5.py (ngoai le cua *.jsonl)
+!report/report_results/vi_cloze.jsonl

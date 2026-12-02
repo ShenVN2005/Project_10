@@ -1,6 +1,8 @@
-numpy
-torch
-scipy
-sentencepiece
-datasets
-tqdm
+numpy>=1.26
+torch>=2.1
+scipy>=1.11
+sentencepiece>=0.1.99
+datasets>=2.16
+transformers>=4.40
+tqdm>=4.66
+matplotlib>=3.8

@@ -1,0 +1,135 @@
+{
+  "model": "5m_dedup",
+  "n_seeds": 5,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "note": "All 5 seeds achieved best validation loss at the final step (step=763, tokens_seen=50003968); best and final metrics are identical.",
+  "per_seed": [
+    {
+      "seed": 42,
+      "file": "5m_dedup_eval_log.csv",
+      "run_name": "5m_D50000000",
+      "best_step": 763,
+      "final_step": 763,
+      "tokens_seen": 50003968,
+      "best_val_loss": 4.19718,
+      "final_val_loss": 4.19718,
+      "best_val_bpb": 1.417113,
+      "final_val_bpb": 1.417113,
+      "best_val_ppl": 66.4985,
+      "final_val_ppl": 66.4985,
+      "elapsed_sec": 512.37
+    },
+    {
+      "seed": 43,
+      "file": "5m_dedup_seed43_eval_log.csv",
+      "run_name": "5m_D50000000",
+      "best_step": 763,
+      "final_step": 763,
+      "tokens_seen": 50003968,
+      "best_val_loss": 4.210884,
+      "final_val_loss": 4.210884,
+      "best_val_bpb": 1.42174,
+      "final_val_bpb": 1.42174,
+      "best_val_ppl": 67.4161,
+      "final_val_ppl": 67.4161,
+      "elapsed_sec": 149.78
+    },
+    {
+      "seed": 44,
+      "file": "5m_dedup_seed44_eval_log.csv",
+      "run_name": "5m_D50000000",
+      "best_step": 763,
+      "final_step": 763,
+      "tokens_seen": 50003968,
+      "best_val_loss": 4.21747,
+      "final_val_loss": 4.21747,
+      "best_val_bpb": 1.423964,
+      "final_val_bpb": 1.423964,
+      "best_val_ppl": 67.8616,
+      "final_val_ppl": 67.8616,
+      "elapsed_sec": 126.74
+    },
+    {
+      "seed": 45,
+      "file": "5m_dedup_seed45_eval_log.csv",
+      "run_name": "5m_D50000000",
+      "best_step": 763,
+      "final_step": 763,
+      "tokens_seen": 50003968,
+      "best_val_loss": 4.19607,
+      "final_val_loss": 4.19607,
+      "best_val_bpb": 1.416738,
+      "final_val_bpb": 1.416738,
+      "best_val_ppl": 66.4248,
+      "final_val_ppl": 66.4248,
+      "elapsed_sec": 125.29
+    },
+    {
+      "seed": 46,
+      "file": "5m_dedup_seed46_eval_log.csv",
+      "run_name": "5m_D50000000",
+      "best_step": 763,
+      "final_step": 763,
+      "tokens_seen": 50003968,
+      "best_val_loss": 4.19259,
+      "final_val_loss": 4.19259,
+      "best_val_bpb": 1.415563,
+      "final_val_bpb": 1.415563,
+      "best_val_ppl": 66.194,
+      "final_val_ppl": 66.194,
+      "elapsed_sec": 125.04
+    }
+  ],
+  "summary": {
+    "best_val_loss": {
+      "mean": 4.202838799999999,
+      "std_ddof1": 0.010743298245883201,
+      "min": 4.19259,
+      "max": 4.21747,
+      "cv_pct": 0.2556200405755082
+    },
+    "final_val_loss": {
+      "mean": 4.202838799999999,
+      "std_ddof1": 0.010743298245883201,
+      "min": 4.19259,
+      "max": 4.21747,
+      "cv_pct": 0.2556200405755082
+    },
+    "best_val_bpb": {
+      "mean": 1.4190236,
+      "std_ddof1": 0.0036275505923418993,
+      "min": 1.415563,
+      "max": 1.423964,
+      "cv_pct": 0.2556370868209591
+    },
+    "final_val_bpb": {
+      "mean": 1.4190236,
+      "std_ddof1": 0.0036275505923418993,
+      "min": 1.415563,
+      "max": 1.423964,
+      "cv_pct": 0.2556370868209591
+    },
+    "best_val_ppl": {
+      "mean": 66.879,
+      "std_ddof1": 0.7201184034587608,
+      "min": 66.194,
+      "max": 67.8616,
+      "cv_pct": 1.0767481622912434
+    },
+    "final_val_ppl": {
+      "mean": 66.879,
+      "std_ddof1": 0.7201184034587608,
+      "min": 66.194,
+      "max": 67.8616,
+      "cv_pct": 1.0767481622912434
+    },
+    "additional_seeds_43_46_elapsed_sec": 526.85,
+    "additional_seeds_43_46_gpu_hours": 0.14634722222222224
+  }
+}
