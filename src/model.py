@@ -81,6 +81,14 @@ MODEL_CONFIGS: Dict[str, ModelConfig] = {
         n_heads=9,
         d_ff=1536,
     ),
+    "200m": ModelConfig(
+        vocab_size=16000,
+        max_seq_len=512,
+        n_layers=14,
+        d_model=1024,
+        n_heads=16,
+        d_ff=2816,
+    ),
 }
 
 
