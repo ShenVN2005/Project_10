@@ -30,6 +30,7 @@
 | `src/eval_d5.py` | D.5: test BPB, cloze tiếng Việt, kiểm tra ghi nhớ |
 | `src/plot_report.py` | Vẽ hình trong `report/figures` |
 | `demo.py` | Demo: kiểm chứng trực tiếp, sinh văn bản, so sánh A/B |
+| `notebooks/Project_10.ipynb` | Nhật ký chạy thực tế trên Google Colab, giữ nguyên output |
 | `project-10-runs/*/eval_log.csv` | Log kiểm định của mọi lượt huấn luyện |
 | `report/report_results/` | JSON kết quả khớp, đánh giá D.5, tái lập 5 seed, kiểm chứng 200m |
 
@@ -71,6 +72,10 @@ Bước `fit` chạy lại trên các `eval_log.csv` có sẵn cho cùng tham s�
 Hai file sau được tổng hợp trực tiếp từ các log trên, không qua script riêng:
 - `reproducibility_5seeds.json`: trung bình ± độ lệch chuẩn (ddof = 1) của 5 lượt 5m.
 - `extrapolation_200m_check.json`: so sánh log 200m với bảng ngoại suy trong `scaling_law_total.json`.
+
+`notebooks/Project_10.ipynb` là nhật ký các lượt chạy trên Colab, không phải cách tái lập chuẩn:
+- Một số ô đầu dùng đường dẫn cũ (`data/tokenized`, `artifacts/`).
+- Ô khớp scaling law dùng mẫu `*_dedup/eval_log.csv`. Mẫu này được chạy trước khi có `200m_dedup`. Nếu chạy lại bây giờ, nó sẽ lấy cả log 200m vào phép khớp, nên hãy dùng `bash reproduce.sh fit`, vốn liệt kê đúng 4 log.
 
 ## Demo
 
