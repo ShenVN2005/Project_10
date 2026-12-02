@@ -3,9 +3,23 @@
 *.pt
 *.ckpt
 __pycache__/
-.ipynb_checkpoints/ 
+.ipynb_checkpoints/
 log.txt
 /log
-project-10-data/
-project-10-runs/
+
+# Giu thu muc project-10-runs gon, chi theo doi 5 file eval_log.csv
+project-10-runs/*
+!project-10-runs/*/
+project-10-runs/*/*
+!project-10-runs/*/eval_log.csv
+
+# Giu thu muc project-10-data gon, chi theo doi benchmark tokenizer va sp_unigram_16k.model
+project-10-data/*
+!project-10-data/tokenizers/
+project-10-data/tokenizers/*
+!project-10-data/tokenizers/tokenizer_benchmark.csv
+!project-10-data/tokenizers/tokenizer_benchmark.json
+!project-10-data/tokenizers/sp_unigram_16k.model
+
 Latex.txt
+/Study

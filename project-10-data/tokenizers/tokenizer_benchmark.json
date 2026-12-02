@@ -1,0 +1,207 @@
+{
+  "data_stats": {
+    "total_docs": 620499,
+    "train_docs_used": 90609,
+    "eval_docs_seen": 12571,
+    "train_bytes_written": 150000000,
+    "eval_docs_sampled": 5000
+  },
+  "results": [
+    {
+      "name": "sp_bpe_8k",
+      "vocab_size": 8000,
+      "total_docs": 5000,
+      "total_bytes": 15699214,
+      "total_tokens": 4677224,
+      "fertility_syllable": 1.8583,
+      "fertility_ws_word": 1.8046,
+      "compression_bytes_per_token": 3.3565,
+      "chars_per_token": 2.6124,
+      "unk_rate_pct": 0.0,
+      "roundtrip_exact_pct": 100.0,
+      "encode_mb_per_sec": 3.77,
+      "per_source": {
+        "HuggingFaceFW/fineweb-2:vie_Latn": {
+          "docs": 847,
+          "fertility_syllable": 1.6313,
+          "fertility_ws_word": 1.6058,
+          "compression_bytes_per_token": 3.7081
+        },
+        "wikimedia/wikipedia:20231101.vi": {
+          "docs": 4153,
+          "fertility_syllable": 1.9431,
+          "fertility_ws_word": 1.8774,
+          "compression_bytes_per_token": 3.2464
+        }
+      }
+    },
+    {
+      "name": "sp_bpe_16k",
+      "vocab_size": 16000,
+      "total_docs": 5000,
+      "total_bytes": 15699214,
+      "total_tokens": 3690205,
+      "fertility_syllable": 1.4662,
+      "fertility_ws_word": 1.4238,
+      "compression_bytes_per_token": 4.2543,
+      "chars_per_token": 3.3112,
+      "unk_rate_pct": 0.0,
+      "roundtrip_exact_pct": 100.0,
+      "encode_mb_per_sec": 3.4,
+      "per_source": {
+        "HuggingFaceFW/fineweb-2:vie_Latn": {
+          "docs": 847,
+          "fertility_syllable": 1.2805,
+          "fertility_ws_word": 1.2605,
+          "compression_bytes_per_token": 4.7241
+        },
+        "wikimedia/wikipedia:20231101.vi": {
+          "docs": 4153,
+          "fertility_syllable": 1.5355,
+          "fertility_ws_word": 1.4836,
+          "compression_bytes_per_token": 4.1081
+        }
+      }
+    },
+    {
+      "name": "sp_bpe_32k",
+      "vocab_size": 32000,
+      "total_docs": 5000,
+      "total_bytes": 15699214,
+      "total_tokens": 3504967,
+      "fertility_syllable": 1.3926,
+      "fertility_ws_word": 1.3523,
+      "compression_bytes_per_token": 4.4791,
+      "chars_per_token": 3.4862,
+      "unk_rate_pct": 0.0,
+      "roundtrip_exact_pct": 100.0,
+      "encode_mb_per_sec": 2.46,
+      "per_source": {
+        "HuggingFaceFW/fineweb-2:vie_Latn": {
+          "docs": 847,
+          "fertility_syllable": 1.2331,
+          "fertility_ws_word": 1.2138,
+          "compression_bytes_per_token": 4.9055
+        },
+        "wikimedia/wikipedia:20231101.vi": {
+          "docs": 4153,
+          "fertility_syllable": 1.4521,
+          "fertility_ws_word": 1.4031,
+          "compression_bytes_per_token": 4.344
+        }
+      }
+    },
+    {
+      "name": "sp_unigram_8k",
+      "vocab_size": 8000,
+      "total_docs": 5000,
+      "total_bytes": 15699214,
+      "total_tokens": 4837875,
+      "fertility_syllable": 1.9222,
+      "fertility_ws_word": 1.8666,
+      "compression_bytes_per_token": 3.2451,
+      "chars_per_token": 2.5257,
+      "unk_rate_pct": 0.0,
+      "roundtrip_exact_pct": 100.0,
+      "encode_mb_per_sec": 6.44,
+      "per_source": {
+        "HuggingFaceFW/fineweb-2:vie_Latn": {
+          "docs": 847,
+          "fertility_syllable": 1.7332,
+          "fertility_ws_word": 1.7061,
+          "compression_bytes_per_token": 3.4901
+        },
+        "wikimedia/wikipedia:20231101.vi": {
+          "docs": 4153,
+          "fertility_syllable": 1.9927,
+          "fertility_ws_word": 1.9254,
+          "compression_bytes_per_token": 3.1655
+        }
+      }
+    },
+    {
+      "name": "sp_unigram_16k",
+      "vocab_size": 16000,
+      "total_docs": 5000,
+      "total_bytes": 15699214,
+      "total_tokens": 3683611,
+      "fertility_syllable": 1.4636,
+      "fertility_ws_word": 1.4213,
+      "compression_bytes_per_token": 4.2619,
+      "chars_per_token": 3.3171,
+      "unk_rate_pct": 0.0,
+      "roundtrip_exact_pct": 100.0,
+      "encode_mb_per_sec": 4.41,
+      "per_source": {
+        "HuggingFaceFW/fineweb-2:vie_Latn": {
+          "docs": 847,
+          "fertility_syllable": 1.2853,
+          "fertility_ws_word": 1.2653,
+          "compression_bytes_per_token": 4.7062
+        },
+        "wikimedia/wikipedia:20231101.vi": {
+          "docs": 4153,
+          "fertility_syllable": 1.5301,
+          "fertility_ws_word": 1.4784,
+          "compression_bytes_per_token": 4.1226
+        }
+      }
+    },
+    {
+      "name": "sp_unigram_32k",
+      "vocab_size": 32000,
+      "total_docs": 5000,
+      "total_bytes": 15699214,
+      "total_tokens": 3504670,
+      "fertility_syllable": 1.3925,
+      "fertility_ws_word": 1.3522,
+      "compression_bytes_per_token": 4.4795,
+      "chars_per_token": 3.4865,
+      "unk_rate_pct": 0.0,
+      "roundtrip_exact_pct": 100.0,
+      "encode_mb_per_sec": 5.31,
+      "per_source": {
+        "HuggingFaceFW/fineweb-2:vie_Latn": {
+          "docs": 847,
+          "fertility_syllable": 1.237,
+          "fertility_ws_word": 1.2177,
+          "compression_bytes_per_token": 4.8902
+        },
+        "wikimedia/wikipedia:20231101.vi": {
+          "docs": 4153,
+          "fertility_syllable": 1.4505,
+          "fertility_ws_word": 1.4015,
+          "compression_bytes_per_token": 4.3488
+        }
+      }
+    },
+    {
+      "name": "hf_Qwen2.5-0.5B",
+      "vocab_size": 151665,
+      "total_docs": 5000,
+      "total_bytes": 15699214,
+      "total_tokens": 3781490,
+      "fertility_syllable": 1.5025,
+      "fertility_ws_word": 1.459,
+      "compression_bytes_per_token": 4.1516,
+      "chars_per_token": 3.2312,
+      "unk_rate_pct": 0.0,
+      "roundtrip_exact_pct": 100.0,
+      "encode_mb_per_sec": 1.01,
+      "per_source": {
+        "HuggingFaceFW/fineweb-2:vie_Latn": {
+          "docs": 847,
+          "fertility_syllable": 1.3496,
+          "fertility_ws_word": 1.3285,
+          "compression_bytes_per_token": 4.4822
+        },
+        "wikimedia/wikipedia:20231101.vi": {
+          "docs": 4153,
+          "fertility_syllable": 1.5595,
+          "fertility_ws_word": 1.5068,
+          "compression_bytes_per_token": 4.0448
+        }
+      }
+    }
+  ]
+}
