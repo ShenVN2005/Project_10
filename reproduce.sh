@@ -42,9 +42,8 @@ step_checks() {
 
 step_data() {
   echo "== [D.1-D.2] Thu thap, lam sach, khu trung lap"
-  $PY data/run_pipeline_d1_d2.py
   mkdir -p "$DATA"
-  mv data/03_corpus_dedup.jsonl data/03_corpus_nondedup_d5.jsonl data/03_clusters_meta_d5.jsonl "$DATA"/
+  DATA_DIR="$DATA" $PY data_pipeline/run_pipeline_d1_d2.py
 }
 
 step_tokenizer() {

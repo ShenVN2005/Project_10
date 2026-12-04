@@ -125,6 +125,6 @@ def build_raw_corpus(
 
 if __name__ == "__main__":
     # Example invocation (uncomment on Colab/Kaggle to download >= 1.5GB raw):
-    # summary = build_raw_corpus("data/raw_corpus.jsonl", fineweb_target_mb=550)
+    # summary = build_raw_corpus("project-10-data/01_raw_corpus.jsonl", fineweb_target_mb=550)
     # print(json.dumps(summary, indent=2, ensure_ascii=False))
     print("d1_ingest.py ready.")
