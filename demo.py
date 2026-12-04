@@ -288,7 +288,7 @@ def run_ab_comparison(prompt: str, max_tokens: int, test_batches: int) -> None:
     if ab_path.exists():
         ab = json.loads(ab_path.read_text(encoding="utf-8"))["models"]
         d, nd = ab["dedup"], ab["nondedup"]
-        print("\n--- KẾT QUẢ FULL TEST & GHI NHỚ (report/report_results/eval_d5_25m_ab.json) ---")
+        print("\n--- KẾT QUẢ FULL TEST (report/report_results/eval_d5_25m_ab.json) ---")
         print(
             f"  25m_dedup   : Test BPB={d['test_bpb']['test_bpb']:.4f} (PPL={d['test_bpb']['test_ppl']:.2f}) | "
             f"Exact 50/50={d['memorization']['verbatim_exact_50_rate']*100:.2f}% | "
@@ -317,12 +317,12 @@ def run_scale_compare(prompt: str, max_tokens: int) -> None:
 
 def _interactive_loop(default_args: argparse.Namespace) -> None:
     while True:
-        _banner("MENU DEMO BẢO VỆ ĐỀ TÀI 10 (TIẾNG VIỆT LLM & SCALING LAW)")
-        print("  1. Chạy toàn bộ kiểm chứng Phần A (BPE, MinHash-LSH, CausalLM, Scaling Law)")
-        print("  2. Tái tạo 2 biểu đồ báo cáo (plot_report.py) & in bảng C.5 / D.5")
-        print("  3. Sinh văn bản tiếng Việt trực tiếp (50m_dedup: T=0.0 vs Sampling T>0)")
-        print("  4. Đối chứng sống A/B: 25m_dedup vs 25m_nondedup (Test BPB & Sinh chữ)")
-        print("  5. So sánh chất lượng sinh chữ theo quy mô: 5m -> 12m -> 25m -> 50m")
+        _banner("MENU DEMO TIẾNG VIỆT LLM & SCALING LAW")
+        print("  1. Chạy kiểm chứng Phần A (BPE, MinHash-LSH, CausalLM, Scaling Law)")
+        print("  2. Tạo 2 biểu đồ báo cáo & in bảng")
+        print("  3. Sinh văn bản tiếng Việt (50m_dedup: T=0.0 vs Sampling T>0)")
+        print("  4. 25m_dedup vs 25m_nondedup (Test BPB & Sinh chữ)")
+        print("  5. So sánh chất lượng sinh chữ: 5m -> 12m -> 25m -> 50m")
         print("  0. Thoát")
         choice = input("\nChọn mục (0-5): ").strip()
 
