@@ -5,16 +5,6 @@
 - khớp định luật Chinchilla và kiểm chứng ngoại suy 4× bằng một mô hình 196.24M huấn luyện độc lập;
 - đo tác động của khử trùng lặp lên tổng quát hóa và hiện tượng ghi nhớ.
 
-## Kết quả chính
-
-| Kết quả | Giá trị |
-|---|---|
-| Khớp Chinchilla (N_total, 48 điểm D ≥ 2M) | R² log = 0.9905; E = 1.998, α = 0.553, β = 0.401 |
-| Giấu mô hình 50m khi khớp (LMO) | sai số tương đối trung bình 3.09% |
-| Ngoại suy 4× (196M, 200M token) | dự báo 2.8720 [2.731; 3.064], thực tế 2.8225, lệch 1.75% |
-| Tái lập 5 seed (5m, seed 42–46) | val_loss 4.2028 ± 0.0107, val_bpb 1.4190 ± 0.0036 |
-| A/B khử trùng lặp (25m) | test BPB 1.0207 so với 1.2107; ghi nhớ 50/50 token 5.46% so với 46.64% |
-
 ## Cấu trúc thư mục
 
 Cây thư mục mã nguồn và kết quả trên GitHub (các file dữ liệu và checkpoint nặng được lưu qua Google Drive ở mục [Dữ liệu và checkpoint](#dữ-liệu-và-checkpoint)):
@@ -59,6 +49,34 @@ Project_10/
 └── README.md
 ```
 
+## Dữ liệu và checkpoint
+
+Trong `project-10-data/` và `project-10-runs/`, GitHub chỉ lưu các file nhẹ (`sp_unigram_16k.model`, bảng benchmark D.3 và `eval_log.csv`).
+
+```text
+Project_10/
+├── project-10-data/
+│   ├── 03_corpus_dedup.jsonl                   # dữ liệu sạch sau D.2 & khử trùng A.2 (~2.06 GB)
+│   ├── 03_corpus_nondedup_d5.jsonl             # tập giữ trùng cho đối chứng A/B D.5 (~111 MB)
+│   ├── 03_clusters_meta_d5.jsonl               # metadata cụm trùng MinHash–LSH
+│   ├── tokenized/
+│   │   └── sp_unigram_16k/                     # mảng uint16 đã mã hóa
+│   │       ├── dedup_train.bin
+│   │       ├── dedup_val.bin
+│   │       ├── dedup_test.bin
+│   │       └── nondedup_train.bin              # đã khử nhiễm val/test
+│   └── tokenizers/
+│       ├── sp_unigram_16k.model                # tokenizer chính đã chọn
+│       ├── tokenizer_benchmark.{csv,json}      # bảng kết quả D.3
+│       └── sp_{bpe,unigram}_{8k,16k,32k}.{model,vocab} # [Drive] toàn bộ biến thể
+└── project-10-runs/
+    └── {5m_dedup,5m_dedup_seed43..46,12m_dedup,25m_dedup,25m_nondedup,50m_dedup,200m_dedup}/
+        ├── eval_log.csv                        # log kiểm định từng lượt chạy
+        ├── best.pt                             # checkpoint val_loss thấp nhất
+        └── latest.pt                           # checkpoint cuối cùng
+```
+
+
 ## Môi trường
 
 - Python ≥ 3.10.
@@ -71,6 +89,17 @@ Project_10/
 - Phần cứng đã dùng:
   - Năm lượt cơ sở (5m, 12m, 25m, 25m_nondedup, 50m) chạy trên NVIDIA L4, tổng 4.75 giờ GPU.
   - 200m_dedup và seed 43–46 chạy trên NVIDIA A100, tổng 1.84 giờ GPU.
+
+## Kết quả chính
+
+| Kết quả | Giá trị |
+|---|---|
+| Khớp Chinchilla (N_total, 48 điểm D ≥ 2M) | R² log = 0.9905; E = 1.998, α = 0.553, β = 0.401 |
+| Giấu mô hình 50m khi khớp (LMO) | sai số tương đối trung bình 3.09% |
+| Ngoại suy 4× (196M, 200M token) | dự báo 2.8720 [2.731; 3.064], thực tế 2.8225, lệch 1.75% |
+| Tái lập 5 seed (5m, seed 42–46) | val_loss 4.2028 ± 0.0107, val_bpb 1.4190 ± 0.0036 |
+| A/B khử trùng lặp (25m) | test BPB 1.0207 so với 1.2107; ghi nhớ 50/50 token 5.46% so với 46.64% |
+
 
 ## Tái lập
 
@@ -111,33 +140,6 @@ python demo.py --mode ab --max-tokens 30 --test-batches 40
 ```
 
 Các chế độ `scale` và `ab` cần checkpoint `best.pt` trong `project-10-runs/`.
-
-## Dữ liệu và checkpoint
-
-Trong `project-10-data/` và `project-10-runs/`, GitHub chỉ lưu các file nhẹ (`sp_unigram_16k.model`, bảng benchmark D.3 và `eval_log.csv`). Toàn bộ kho ngữ liệu đã xử lý (~2.1 GB), các file `.bin` và checkpoint `.pt` được lưu riêng trên Google Drive (tải về gộp vào đúng 2 thư mục gốc bên dưới để chạy `eval`, `train` hoặc `demo.py`):
-
-```text
-Project_10/
-├── project-10-data/
-│   ├── 03_corpus_dedup.jsonl                   # [Drive] dữ liệu sạch sau D.2 & khử trùng A.2 (~2.06 GB)
-│   ├── 03_corpus_nondedup_d5.jsonl             # [Drive] tập giữ trùng cho đối chứng A/B D.5 (~111 MB)
-│   ├── 03_clusters_meta_d5.jsonl               # [Drive] metadata cụm trùng MinHash–LSH
-│   ├── tokenized/
-│   │   └── sp_unigram_16k/                     # [Drive] mảng uint16 đã mã hóa
-│   │       ├── dedup_train.bin
-│   │       ├── dedup_val.bin
-│   │       ├── dedup_test.bin
-│   │       └── nondedup_train.bin              # đã khử nhiễm val/test
-│   └── tokenizers/
-│       ├── sp_unigram_16k.model                # [Git] tokenizer chính đã chọn
-│       ├── tokenizer_benchmark.{csv,json}      # [Git] bảng kết quả D.3
-│       └── sp_{bpe,unigram}_{8k,16k,32k}.{model,vocab} # [Drive] toàn bộ biến thể
-└── project-10-runs/
-    └── {5m_dedup,5m_dedup_seed43..46,12m_dedup,25m_dedup,25m_nondedup,50m_dedup,200m_dedup}/
-        ├── eval_log.csv                        # [Git] log kiểm định từng lượt chạy
-        ├── best.pt                             # [Drive] checkpoint val_loss thấp nhất
-        └── latest.pt                           # [Drive] checkpoint cuối cùng
-```
 
 - Hoặc tạo lại toàn bộ dữ liệu và tokenizer bằng `bash reproduce.sh data tokenizer encode`.
 - Nguồn dữ liệu và giấy phép:
