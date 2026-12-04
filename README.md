@@ -17,22 +17,58 @@
 
 ## Cấu trúc thư mục
 
-| Đường dẫn | Nội dung |
-|---|---|
-| `src/bpe.py` | A.1: byte-level BPE từ đầu |
-| `src/minhash_lsh.py` | A.2: MinHash–LSH khử trùng lặp |
-| `src/model.py` | A.3: CausalLM (RMSNorm, RoPE, SwiGLU) và cấu hình 5m–200m |
-| `src/train.py` | A.3: vòng huấn luyện (AMP, tích lũy gradient, warmup–cosine, cắt gradient) |
-| `src/scaling_law.py` | A.4 và C.5: khớp Chinchilla bằng Huber, multi-start, bootstrap |
-| `data/` | D.1–D.2: thu thập (Wikipedia, FineWeb-2), làm sạch, gọi khử trùng |
-| `src/tokenizer_bench.py` | D.3: so sánh 6 bộ SentencePiece và Qwen2.5-0.5B |
-| `src/tokenize_corpus.py` | Mã hóa uint16, tách tập 96/2/2 (seed 42) |
-| `src/eval_d5.py` | D.5: test BPB, cloze tiếng Việt, kiểm tra ghi nhớ |
-| `src/plot_report.py` | Vẽ hình trong `report/figures` |
-| `demo.py` | Demo: kiểm chứng trực tiếp, sinh văn bản, so sánh A/B |
-| `notebooks/Project_10.ipynb` | Nhật ký chạy thực tế trên Google Colab, giữ nguyên output |
-| `project-10-runs/*/eval_log.csv` | Log kiểm định của mọi lượt huấn luyện |
-| `report/report_results/` | JSON kết quả khớp, đánh giá D.5, tái lập 5 seed, kiểm chứng 200m |
+Cây thư mục mã nguồn và kết quả trên GitHub (các file dữ liệu và checkpoint nặng được lưu qua Google Drive ở mục [Dữ liệu và checkpoint](#dữ-liệu-và-checkpoint)):
+
+```text
+Project_10/
+├── data_pipeline/                              # D.1–D.2: thu thập và làm sạch ngữ liệu
+│   ├── d1_ingest.py
+│   ├── d2_cleaner.py
+│   └── run_pipeline_d1_d2.py                   # chạy D.1 -> D.2 -> A.2 MinHash–LSH
+├── src/
+│   ├── bpe.py                                  # A.1: byte-level BPE từ đầu
+│   ├── minhash_lsh.py                          # A.2: MinHash–LSH (K=128, b=16, r=8)
+│   ├── model.py                                # A.3: CausalLM (5m–200m)
+│   ├── train.py                                # A.3: vòng huấn luyện
+│   ├── scaling_law.py                          # A.4 & C.5: khớp Chinchilla + bootstrap
+│   ├── tokenizer_bench.py                      # D.3: so sánh 6 SentencePiece và Qwen2.5
+│   ├── tokenize_corpus.py                      # mã hóa uint16, tách 96/2/2 & khử nhiễm
+│   ├── eval_d5.py                              # D.5: test BPB, cloze & ghi nhớ 50/50
+│   └── plot_report.py                          # vẽ hình báo cáo
+├── notebooks/
+│   └── Project_10.ipynb                        # nhật ký chạy trên Colab
+├── project-10-data/
+│   └── tokenizers/
+│       ├── sp_unigram_16k.model                # tokenizer chính đã chọn
+│       ├── tokenizer_benchmark.csv
+│       └── tokenizer_benchmark.json
+├── project-10-runs/                            # log kiểm định các lượt chạy
+│   ├── 5m_dedup/eval_log.csv                   # seed 42
+│   ├── 5m_dedup_seed43..46/eval_log.csv        # 4 lượt kiểm chứng tái lập 5 seed
+│   ├── 12m_dedup/eval_log.csv
+│   ├── 25m_dedup/eval_log.csv
+│   ├── 25m_nondedup/eval_log.csv               # nhánh đối chứng không khử trùng
+│   ├── 50m_dedup/eval_log.csv
+│   └── 200m_dedup/eval_log.csv                 # kiểm chứng ngoại suy 4×
+├── report/
+│   ├── figures/
+│   │   ├── scaling_law_fit.{png,pdf}
+│   │   └── d5_dedup_comparison.{png,pdf}
+│   └── report_results/                         # JSON kết quả cho báo cáo
+│       ├── meta.json                           # thống kê tập sau mã hóa
+│       ├── scaling_law_{total,non_emb}.json
+│       ├── extrapolation_200m_check.json       # đối chứng 200m với dự báo 4×
+│       ├── reproducibility_5seeds.json         # mean ± std của 5m (seed 42–46)
+│       ├── eval_d5_{5m,12m,25m_ab,50m,200m}.json
+│       ├── vi_cloze.jsonl                      # 60 câu cloze tiếng Việt
+│       ├── 5m_dedup_eval_log.csv
+│       ├── 5m_dedup_seed43..46_eval_log.csv
+│       └── 200m_dedup_eval_log.csv
+├── demo.py                                     # demo kiểm chứng, sinh chữ & A/B
+├── reproduce.sh
+├── requirements.txt
+└── README.md
+```
 
 ## Môi trường
 
@@ -74,7 +110,7 @@ Hai file sau được tổng hợp trực tiếp từ các log trên, không qua
 - `extrapolation_200m_check.json`: so sánh log 200m với bảng ngoại suy trong `scaling_law_total.json`.
 
 `notebooks/Project_10.ipynb` là nhật ký các lượt chạy trên Colab, không phải cách tái lập chuẩn:
-- Một số ô đầu dùng đường dẫn cũ (`data/tokenized`, `artifacts/`).
+- Một số ô đầu dùng đường dẫn cũ (`data/tokenized`, `artifacts/`), và khi đó thư mục `data_pipeline/` còn tên `data/`.
 - Ô khớp scaling law dùng mẫu `*_dedup/eval_log.csv`. Mẫu này được chạy trước khi có `200m_dedup`. Nếu chạy lại bây giờ, nó sẽ lấy cả log 200m vào phép khớp, nên hãy dùng `bash reproduce.sh fit`, vốn liệt kê đúng 4 log.
 
 ## Demo
@@ -89,8 +125,29 @@ Các chế độ `scale` và `ab` cần checkpoint `best.pt` trong `project-10-r
 
 ## Dữ liệu và checkpoint
 
-Kho ngữ liệu đã xử lý (khoảng 2.1 GB), các file `.bin` và checkpoint `.pt` không đưa lên Git vì vượt giới hạn dung lượng.
-- Tạo lại toàn bộ dữ liệu bằng `bash reproduce.sh data tokenizer encode`.
+Kho ngữ liệu đã xử lý (khoảng 2.1 GB), các file `.bin` và checkpoint `.pt` không đưa lên Git vì vượt giới hạn dung lượng, được lưu riêng trên Google Drive với cấu trúc sau (tải về đặt vào thư mục gốc của repo để chạy `eval`, `train` hoặc `demo.py`):
+
+```text
+Drive/
+├── project-10-data/
+│   ├── 03_corpus_dedup.jsonl                # dữ liệu sạch sau D.2 & khử trùng A.2 (~2.06 GB)
+│   ├── 03_corpus_nondedup_d5.jsonl          # tập giữ trùng cho đối chứng A/B D.5 (~111 MB)
+│   ├── 03_clusters_meta_d5.jsonl            # metadata cụm trùng MinHash–LSH
+│   ├── tokenized/
+│   │   └── sp_unigram_16k/                  # mảng uint16 đã mã hóa
+│   │       ├── dedup_train.bin
+│   │       ├── dedup_val.bin
+│   │       ├── dedup_test.bin
+│   │       └── nondedup_train.bin           # đã khử nhiễm val/test
+│   └── tokenizers/
+│       └── sp_{bpe,unigram}_{8k,16k,32k}.{model,vocab}
+└── project-10-runs/
+    └── {5m_dedup,5m_dedup_seed43..46,12m_dedup,25m_dedup,25m_nondedup,50m_dedup,200m_dedup}/
+        ├── best.pt                          # checkpoint val_loss thấp nhất
+        └── latest.pt                        # checkpoint cuối cùng
+```
+
+- Hoặc tạo lại toàn bộ dữ liệu và tokenizer bằng `bash reproduce.sh data tokenizer encode`.
 - Nguồn dữ liệu và giấy phép:
   - `wikimedia/wikipedia` (`20231101.vi`, CC BY-SA 4.0).
   - `HuggingFaceFW/fineweb-2` (`vie_Latn`, ODC-BY 1.0).
