@@ -37,19 +37,8 @@ Project_10/
 │   └── plot_report.py                          # vẽ hình báo cáo
 ├── notebooks/
 │   └── Project_10.ipynb                        # nhật ký chạy trên Colab
-├── project-10-data/
-│   └── tokenizers/
-│       ├── sp_unigram_16k.model                # tokenizer chính đã chọn
-│       ├── tokenizer_benchmark.csv
-│       └── tokenizer_benchmark.json
-├── project-10-runs/                            # log kiểm định các lượt chạy
-│   ├── 5m_dedup/eval_log.csv                   # seed 42
-│   ├── 5m_dedup_seed43..46/eval_log.csv        # 4 lượt kiểm chứng tái lập 5 seed
-│   ├── 12m_dedup/eval_log.csv
-│   ├── 25m_dedup/eval_log.csv
-│   ├── 25m_nondedup/eval_log.csv               # nhánh đối chứng không khử trùng
-│   ├── 50m_dedup/eval_log.csv
-│   └── 200m_dedup/eval_log.csv                 # kiểm chứng ngoại suy 4×
+├── project-10-data/                            # dữ liệu & tokenizer (chi tiết ở mục Dữ liệu và checkpoint)
+├── project-10-runs/                            # log & checkpoint các lượt chạy (chi tiết ở mục dưới)
 ├── report/
 │   ├── figures/
 │   │   ├── scaling_law_fit.{png,pdf}
@@ -125,26 +114,29 @@ Các chế độ `scale` và `ab` cần checkpoint `best.pt` trong `project-10-r
 
 ## Dữ liệu và checkpoint
 
-Kho ngữ liệu đã xử lý (khoảng 2.1 GB), các file `.bin` và checkpoint `.pt` không đưa lên Git vì vượt giới hạn dung lượng, được lưu riêng trên Google Drive với cấu trúc sau (tải về đặt vào thư mục gốc của repo để chạy `eval`, `train` hoặc `demo.py`):
+Trong `project-10-data/` và `project-10-runs/`, GitHub chỉ lưu các file nhẹ (`sp_unigram_16k.model`, bảng benchmark D.3 và `eval_log.csv`). Toàn bộ kho ngữ liệu đã xử lý (~2.1 GB), các file `.bin` và checkpoint `.pt` được lưu riêng trên Google Drive (tải về gộp vào đúng 2 thư mục gốc bên dưới để chạy `eval`, `train` hoặc `demo.py`):
 
 ```text
-Drive/
+Project_10/
 ├── project-10-data/
-│   ├── 03_corpus_dedup.jsonl                # dữ liệu sạch sau D.2 & khử trùng A.2 (~2.06 GB)
-│   ├── 03_corpus_nondedup_d5.jsonl          # tập giữ trùng cho đối chứng A/B D.5 (~111 MB)
-│   ├── 03_clusters_meta_d5.jsonl            # metadata cụm trùng MinHash–LSH
+│   ├── 03_corpus_dedup.jsonl                   # [Drive] dữ liệu sạch sau D.2 & khử trùng A.2 (~2.06 GB)
+│   ├── 03_corpus_nondedup_d5.jsonl             # [Drive] tập giữ trùng cho đối chứng A/B D.5 (~111 MB)
+│   ├── 03_clusters_meta_d5.jsonl               # [Drive] metadata cụm trùng MinHash–LSH
 │   ├── tokenized/
-│   │   └── sp_unigram_16k/                  # mảng uint16 đã mã hóa
+│   │   └── sp_unigram_16k/                     # [Drive] mảng uint16 đã mã hóa
 │   │       ├── dedup_train.bin
 │   │       ├── dedup_val.bin
 │   │       ├── dedup_test.bin
-│   │       └── nondedup_train.bin           # đã khử nhiễm val/test
+│   │       └── nondedup_train.bin              # đã khử nhiễm val/test
 │   └── tokenizers/
-│       └── sp_{bpe,unigram}_{8k,16k,32k}.{model,vocab}
+│       ├── sp_unigram_16k.model                # [Git] tokenizer chính đã chọn
+│       ├── tokenizer_benchmark.{csv,json}      # [Git] bảng kết quả D.3
+│       └── sp_{bpe,unigram}_{8k,16k,32k}.{model,vocab} # [Drive] toàn bộ biến thể
 └── project-10-runs/
     └── {5m_dedup,5m_dedup_seed43..46,12m_dedup,25m_dedup,25m_nondedup,50m_dedup,200m_dedup}/
-        ├── best.pt                          # checkpoint val_loss thấp nhất
-        └── latest.pt                        # checkpoint cuối cùng
+        ├── eval_log.csv                        # [Git] log kiểm định từng lượt chạy
+        ├── best.pt                             # [Drive] checkpoint val_loss thấp nhất
+        └── latest.pt                           # [Drive] checkpoint cuối cùng
 ```
 
 - Hoặc tạo lại toàn bộ dữ liệu và tokenizer bằng `bash reproduce.sh data tokenizer encode`.
