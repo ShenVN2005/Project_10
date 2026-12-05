@@ -5,9 +5,14 @@
 - khớp định luật Chinchilla và kiểm chứng ngoại suy 4× bằng một mô hình 196.24M huấn luyện độc lập;
 - đo tác động của khử trùng lặp lên tổng quát hóa và hiện tượng ghi nhớ.
 
+> **Lưu ý khi tải:**
+> - Thư mục `project-10/` chứa mã nguồn, báo cáo (`report/`), tokenizer chính (`sp_unigram_16k.model`) và các file `eval_log.csv` — có thể chạy ngay `bash reproduce.sh checks fit plots` và `python demo.py --mode checks` mà không cần tải `Data/`.
+> - Thư mục `Data/` chứa `project-10-data/` (ngữ liệu sau làm sạch `03_corpus_dedup.jsonl.zip` đã nén `.zip` để giảm dung lượng, dữ liệu mã hóa `.bin`, các biến thể tokenizer) và `project-10-runs/` (6 checkpoint `best.pt` chính `5m`, `12m`, `25m_dedup`, `25m_nondedup`, `50m`, `200m` đã lược bỏ trạng thái `optimizer` và lưu ở `fp16` để chạy trực tiếp `demo.py` và `eval_d5.py`).
+> - Để chạy đánh giá D.5 hoặc demo sinh văn bản (`python demo.py --mode scale`, `python demo.py --mode ab`, `bash reproduce.sh eval`), sao chép/gộp nguyên hai thư mục `project-10-data/` và `project-10-runs/` từ `Data/` vào thư mục gốc của `project-10/` (giữ nguyên tên thư mục); chỉ cần giải nén `03_corpus_dedup.jsonl.zip` nếu muốn chạy lại bước `tokenizer` hoặc `encode` từ đầu.
+
 ## Cấu trúc thư mục
 
-Cây thư mục mã nguồn và kết quả trên GitHub (các file dữ liệu và checkpoint nặng được lưu qua Google Drive ở mục [Dữ liệu và checkpoint](#dữ-liệu-và-checkpoint)):
+Cây thư mục mã nguồn và kết quả trên GitHub / thư mục `Code/` (dữ liệu và checkpoint nặng được tách sang thư mục `Data/` trên Google Drive ở mục [Dữ liệu và checkpoint](#dữ-liệu-và-checkpoint)):
 
 ```text
 Project_10/
@@ -51,7 +56,7 @@ Project_10/
 
 ## Dữ liệu và checkpoint
 
-Trong `project-10-data/` và `project-10-runs/`, GitHub chỉ lưu các file nhẹ (`sp_unigram_16k.model`, bảng benchmark D.3 và `eval_log.csv`).
+Trong `project-10-data/` và `project-10-runs/`, GitHub / thư mục `Code/` chỉ lưu các file nhẹ (`sp_unigram_16k.model`, bảng benchmark D.3 và `eval_log.csv`); toàn bộ dữ liệu lớn và checkpoint `.pt` nằm trong thư mục `Data/` trên Google Drive:
 
 ```text
 Project_10/

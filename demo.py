@@ -5,7 +5,7 @@ Interactive & CLI defense-demo script for Project 10:
   2. plots  : Regenerate report/figures/*.png and display C.5 / D.5 summary metrics
   3. gen    : Live Vietnamese text generation (T=0.0 vs sampling T>0) with 50m_dedup (or chosen ckpt)
   4. ab     : Side-by-side A/B comparison (25m_dedup vs 25m_nondedup) on test BPB & generation
-  5. scale  : Side-by-side generation across 5m -> 12m -> 25m -> 50m checkpoints
+  5. scale  : Side-by-side generation across 5m -> 12m -> 25m -> 50m -> 200m checkpoints
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ FIGURES_DIR = ROOT / "report" / "figures"
 DEFAULT_PROMPT = "Việt Nam là một quốc gia"
 BYTES_PER_TOKEN_TEST = 4.281974
 
-MODEL_CHOICES = ("5m_dedup", "12m_dedup", "25m_dedup", "25m_nondedup", "50m_dedup")
+MODEL_CHOICES = ("5m_dedup", "12m_dedup", "25m_dedup", "25m_nondedup", "50m_dedup", "200m_dedup")
 
 _MODEL_CACHE: Dict[str, Tuple[Any, Dict[str, Any], Any]] = {}
 _SP_CACHE: Optional[Any] = None
@@ -69,6 +69,19 @@ def _get_sp():
     return sp
 
 
+def _resolve_ckpt_path(run_name: str) -> Optional[Path]:
+    run_dir = RUNS_DIR / run_name
+    if not run_dir.exists():
+        return None
+    candidates = [
+        run_dir / "best.pt",
+        *sorted(run_dir.glob("best-*.pt")),
+        run_dir / "latest.pt",
+        *sorted(run_dir.glob("latest-*.pt")),
+    ]
+    return next((p for p in candidates if p.is_file()), None)
+
+
 def _load_ckpt_model(run_name: str):
     if run_name in _MODEL_CACHE:
         return _MODEL_CACHE[run_name]
@@ -81,10 +94,8 @@ def _load_ckpt_model(run_name: str):
             "pip install torch --index-url https://download.pytorch.org/whl/cpu"
         ) from exc
 
-    ckpt_path = RUNS_DIR / run_name / "best.pt"
-    if not ckpt_path.exists():
-        ckpt_path = RUNS_DIR / run_name / "latest.pt"
-    if not ckpt_path.exists():
+    ckpt_path = _resolve_ckpt_path(run_name)
+    if ckpt_path is None:
         raise FileNotFoundError(f"Không tìm thấy checkpoint cho `{run_name}` trong {RUNS_DIR}")
 
     device = torch.device("cpu")
@@ -144,7 +155,7 @@ def _generate_continuation(
 
 
 def run_checks() -> None:
-    _banner("MODE 1: CHẠY KIỂM CHỨNG PHẦN A (A.1 - A.4)")
+    _banner("MODE 1: CHẠY KIỂM CHỨNG PHẦN A")
     commands = [
         ("A.1 Byte-level BPE (src/bpe.py)", [sys.executable, str(SRC_DIR / "bpe.py")]),
         ("A.2 MinHash-LSH (src/minhash_lsh.py)", [sys.executable, str(SRC_DIR / "minhash_lsh.py")]),
@@ -199,12 +210,30 @@ def run_plots_and_tables() -> None:
             f"D=3.92B -> {ex3['pred_loss']:.4f} [{ex3['ci95_low']:.4f}; {ex3['ci95_high']:.4f}]"
         )
 
+    ex_path = RESULTS_DIR / "extrapolation_200m_check.json"
+    if ex_path.exists():
+        ex_cmp = json.loads(ex_path.read_text(encoding="utf-8"))["comparison_n_total_at_d_200m"]
+        print(
+            f"  200m Observed (D=200.02M): L_obs={ex_cmp['l_obs']:.4f} | "
+            f"rel_err={ex_cmp['rel_error_pct']:.2f}% | in_ci95={ex_cmp['in_ci95']}"
+        )
+
+    rep_path = RESULTS_DIR / "reproducibility_5seeds.json"
+    if rep_path.exists():
+        rep = json.loads(rep_path.read_text(encoding="utf-8"))["summary"]
+        print(
+            f"  5-seed Repro (5m, n=5): val_loss={rep['best_val_loss']['mean']:.4f} ± "
+            f"{rep['best_val_loss']['std_ddof1']:.4f} | val_bpb={rep['best_val_bpb']['mean']:.4f} ± "
+            f"{rep['best_val_bpb']['std_ddof1']:.4f}"
+        )
+
     eval_files = [
         ("5m_dedup", "eval_d5_5m.json", "dedup"),
         ("12m_dedup", "eval_d5_12m.json", "dedup"),
         ("25m_dedup", "eval_d5_25m_ab.json", "dedup"),
         ("25m_nondedup", "eval_d5_25m_ab.json", "nondedup"),
         ("50m_dedup", "eval_d5_50m.json", "dedup"),
+        ("200m_dedup", "eval_d5_200m.json", "dedup"),
     ]
     print("\n[D.5 Bảng đánh giá thực nghiệm các checkpoint best.pt]")
     print(f"  {'Model':<14} {'TestLoss':>9} {'TestBPB':>9} {'TestPPL':>9} {'Cloze%':>8} {'Mem50/50%':>10} {'MeanLCP':>9}")
@@ -255,7 +284,7 @@ def run_generate(
 
 
 def run_ab_comparison(prompt: str, max_tokens: int, test_batches: int) -> None:
-    _banner("MODE 4: ĐỐI CHỨNG TRỰC TIẾP A/B (25m_dedup vs 25m_nondedup)")
+    _banner("MODE 4: ĐỐI CHỨNG 25m_dedup vs 25m_nondedup")
     from eval_d5 import eval_test_bpb
 
     sp = _get_sp()
@@ -301,18 +330,31 @@ def run_ab_comparison(prompt: str, max_tokens: int, test_batches: int) -> None:
         )
 
 
-def run_scale_compare(prompt: str, max_tokens: int) -> None:
-    _banner("MODE 5: SO SÁNH SINH VĂN BẢN THEO QUY MÔ (5m -> 12m -> 25m -> 50m)")
+def run_scale_compare(prompt: str, max_tokens: int, temperature: float = 0.7, top_k: int = 40) -> None:
+    models = ["5m_dedup", "12m_dedup", "25m_dedup", "50m_dedup"]
+    if _resolve_ckpt_path("200m_dedup") is not None:
+        models.append("200m_dedup")
+    _banner(f"MODE 5: SO SÁNH SINH VĂN BẢN QUY MÔ ({' - '.join(m.split('_')[0] for m in models)})")
     sp = _get_sp()
-    print(f"Prompt: {prompt!r} (T = 0.0, max_new_tokens = {max_tokens})\n")
-    for run_name in ("5m_dedup", "12m_dedup", "25m_dedup", "50m_dedup"):
+    temp_desc = f"T = {temperature:.1f}, top_k = {top_k}" if temperature > 0.0 else "T = 0.0 (Greedy)"
+    print(f"Prompt: {prompt!r} ({temp_desc}, max_new_tokens = {max_tokens})\n")
+    for run_name in models:
         model, ckpt, device = _load_ckpt_model(run_name)
         n_tot = model.count_parameters()["total"]
         cont, _, dt = _generate_continuation(
-            model, device, sp, prompt, max_new_tokens=max_tokens, temperature=0.0, top_k=None
+            model,
+            device,
+            sp,
+            prompt,
+            max_new_tokens=max_tokens,
+            temperature=temperature,
+            top_k=top_k if temperature > 0.0 else None,
         )
-        print(f"[{run_name:<9} | {n_tot/1e6:>5.2f}M | step {ckpt.get('step'):<4} | {dt:.2f}s]")
-        print(f"  {prompt}{cont}\n")
+        compact_cont = " ".join(cont.replace("\r\n", "\n").replace("\n", " ").split())
+        if cont.startswith((" ", "\n")) and compact_cont:
+            compact_cont = " " + compact_cont
+        print(f"[{run_name:<10} | {n_tot/1e6:>6.2f}M | step {ckpt.get('step'):<4} | {dt:.2f}s]")
+        print(f"  {prompt}{compact_cont}\n")
 
 
 def _interactive_loop(default_args: argparse.Namespace) -> None:
@@ -322,7 +364,7 @@ def _interactive_loop(default_args: argparse.Namespace) -> None:
         print("  2. Tạo 2 biểu đồ báo cáo & in bảng")
         print("  3. Sinh văn bản tiếng Việt (50m_dedup: T=0.0 vs Sampling T>0)")
         print("  4. 25m_dedup vs 25m_nondedup (Test BPB & Sinh chữ)")
-        print("  5. So sánh chất lượng sinh chữ: 5m -> 12m -> 25m -> 50m")
+        print("  5. So sánh chất lượng sinh chữ: 5m -> 12m -> 25m -> 50m -> 200m")
         print("  0. Thoát")
         choice = input("\nChọn mục (0-5): ").strip()
 
@@ -340,15 +382,20 @@ def _interactive_loop(default_args: argparse.Namespace) -> None:
                     default_args.model,
                     p or default_args.prompt,
                     default_args.max_tokens,
-                    default_args.temp,
+                    0.8 if default_args.temp is None else default_args.temp,
                     default_args.top_k,
                 )
             elif choice == "4":
                 p = input(f"Nhập prompt thử A/B [Enter = '{default_args.prompt}']: ").strip()
                 run_ab_comparison(p or default_args.prompt, default_args.max_tokens, default_args.test_batches)
             elif choice == "5":
-                p = input(f"Nhập prompt so sánh 4 kích thước [Enter = '{default_args.prompt}']: ").strip()
-                run_scale_compare(p or default_args.prompt, default_args.max_tokens)
+                p = input(f"Nhập prompt so sánh theo quy mô [Enter = '{default_args.prompt}']: ").strip()
+                run_scale_compare(
+                    p or default_args.prompt,
+                    default_args.max_tokens,
+                    0.7 if default_args.temp is None else default_args.temp,
+                    default_args.top_k,
+                )
             else:
                 print("Lựa chọn không hợp lệ, vui lòng nhập số từ 0 đến 5.")
         except Exception as exc:
@@ -361,7 +408,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model", choices=list(MODEL_CHOICES), default="50m_dedup")
     p.add_argument("--prompt", type=str, default=DEFAULT_PROMPT)
     p.add_argument("--max-tokens", type=int, default=48)
-    p.add_argument("--temp", type=float, default=0.8)
+    p.add_argument("--temp", type=float, default=None, help="Sampling temperature (default: 0.8 for gen, 0.7 for scale)")
     p.add_argument("--top-k", type=int, default=40)
     p.add_argument("--test-batches", type=int, default=4, help="Batches for live D.5 spot-check in ab mode")
     return p.parse_args()
@@ -379,11 +426,11 @@ def main() -> None:
     elif args.mode == "plots":
         run_plots_and_tables()
     elif args.mode == "gen":
-        run_generate(args.model, args.prompt, args.max_tokens, args.temp, args.top_k)
+        run_generate(args.model, args.prompt, args.max_tokens, 0.8 if args.temp is None else args.temp, args.top_k)
     elif args.mode == "ab":
         run_ab_comparison(args.prompt, args.max_tokens, args.test_batches)
     elif args.mode == "scale":
-        run_scale_compare(args.prompt, args.max_tokens)
+        run_scale_compare(args.prompt, args.max_tokens, 0.7 if args.temp is None else args.temp, args.top_k)
 
 
 if __name__ == "__main__":
